@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Утилизация фуры</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Утилизация"><meta name="theme-color" content="#0c0f14">
+<style>
+:root{color-scheme:dark;--bg:#0c0f14;--hd:#343c4d;--card:#2b3342;--card2:#171b23;--tx:#f3f6fb;--mut:#9aa5ba;--blue:#0a63ff;--vio:#7a5af8;--red:#ff5a50;--ok:#1fc95e;--trk:#3b4458;--line:rgba(255,255,255,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;max-width:480px;margin-inline:auto;padding:12px}
+button{font-family:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+h1{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#3b4457,#2c3444);border-radius:20px;padding:16px}
+h1 i{background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-style:normal;font-weight:800;font-size:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.tab{flex:0 0 auto;max-width:150px;border:0;border-radius:16px;background:#3b4456;color:var(--tx);padding:9px 14px;text-align:left}
+.tab b{display:block;font-size:18px}.tab span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tab.on{box-shadow:0 0 0 2px #fff}
+.tab.on:not(.full):not(.over){background:#f0f3f8;color:#0c0f14}.tab.on:not(.full):not(.over) span{color:#566074}
+.tab.plus{background:var(--blue);color:#fff;align-self:stretch;display:flex;align-items:center}
+.tab.full{background:var(--ok);color:#fff}.tab.over{background:var(--red);color:#fff}.tab.full span,.tab.over span{color:#fff}
+.gate{background:var(--card);border-radius:20px;padding:14px 18px;margin-bottom:12px;font-size:20px;font-weight:800}
+.gate::before{content:"Точка отгрузки";display:block;color:var(--mut);font-size:13px;font-weight:600;margin-bottom:2px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:12px}
+.big{font-size:64px;font-weight:800;line-height:1;color:#4d9bff}
+.big.over{color:var(--red)}.big.full{color:var(--ok)}
+.sub{color:var(--mut);font-size:14px;margin-top:8px}
+.trk{height:14px;background:var(--trk);border-radius:8px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#4d9bff);border-radius:8px;transition:width .25s}
+.bar.over{background:var(--red)}.bar.full{background:var(--ok)}
+.need{font-size:17px;font-weight:700;margin-top:12px}
+.rec{background:var(--card2)}
+.rec h2{font-size:13px;margin:0 0 10px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.3px}.rec .best{font-size:20px;font-weight:800;color:#4d9bff}.rec .alt{font-size:15px;margin-top:8px}.rec .hint{color:var(--mut);font-size:13px;margin-top:2px;font-weight:600}
+.lbl{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin:4px 4px 8px}
+.row{display:grid;grid-template-columns:56px 1fr 84px;gap:8px;margin-bottom:10px}.min{order:-1}.add2{text-align:center;padding:18px 4px}
+.add{border:0;border-radius:18px;padding:18px 12px;color:#fff;font-size:20px;font-weight:800;text-align:left}
+.add:active{transform:scale(.98)}
+.add small{display:block;font-weight:600;opacity:.85;font-size:13px;margin-top:4px}
+.p{background:var(--blue)}.r{background:var(--vio)}
+.min{border:0;border-radius:18px;background:#3b4456;color:var(--tx);font-size:26px}
+.cnt{display:flex;justify-content:space-around;text-align:center;background:var(--card2)}
+.cnt b{font-size:28px;display:block;line-height:1.3}.cnt span{color:var(--mut);font-size:13px;font-weight:600}
+.cnt input{width:72px;font:inherit;font-size:28px;font-weight:800;text-align:center;border:0;border-bottom:2px dashed var(--mut);background:transparent;color:var(--tx);padding:0;border-radius:0;-moz-appearance:textfield}
+.cnt input::-webkit-inner-spin-button,.cnt input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.cnt input:focus{outline:0;border-bottom-color:#4d9bff}
+.reset{width:100%;border:0;background:#3b4456;color:var(--tx);border-radius:16px;padding:15px;font-size:16px;margin-top:8px}
+#fin{background:#1b6ee0;color:#fff}
+#del{background:rgba(255,106,90,.2);color:#ff9b8d}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.panel{background:linear-gradient(180deg,#3d4659,#2c3443);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.panel::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.45);margin:0 auto 14px}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ph h2{flex:1;font-size:20px;margin:0;font-weight:800}
+.bk{border:0;background:rgba(255,255,255,.1);color:var(--tx);border-radius:12px;width:40px;height:40px;font-size:18px}
+.sub2{color:var(--mut);font-size:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.lst{display:grid;gap:8px}
+.opt{border:0;border-radius:14px;background:rgba(255,255,255,.1);color:var(--tx);font-size:18px;font-weight:800;padding:14px 8px}
+.opt.top{background:var(--blue);color:#fff}.opt.wide{width:100%;text-align:left;padding:15px 14px;display:flex;justify-content:space-between;align-items:center}
+.opt.wide:not(.top)::after{content:"›";font-size:24px;color:var(--mut);line-height:1}
+#ownin{width:100%;font:inherit;font-size:18px;font-weight:700;padding:12px;border-radius:12px;border:2px solid var(--blue);background:var(--card2);color:var(--tx);margin:10px 0 8px}
+.hrow{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.hrow b{font-size:17px}.hrow span{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.copy{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:16px;font-weight:800;padding:13px;margin-top:10px}
+#hta{width:100%;height:110px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;padding:8px}
+</style></head><body>
+<h1><i>Ozon</i> Утилизация фуры</h1>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="empty"><div class="need" style="margin:0 0 12px">Машин пока нет</div><button class="add p" id="e1" style="width:100%">+ Добавить машину</button></div>
+<div id="main">
+<div class="gate" id="gt"></div>
+<div class="card">
+  <div class="big" id="pct">0%</div>
+  <div class="trk"><div class="bar" id="bar"></div></div>
+  <div class="need" id="need"></div>
+  <div class="sub" id="sub"></div>
+</div>
+<div class="card rec" id="rec" style="display:none"></div>
+<div class="lbl">Отметьте загруженное</div>
+<div class="row"><button class="add p" id="ap">+ Паллет<small>+3%</small></button><button class="min" id="mp" aria-label="Убрать паллет">−</button><button class="add add2 p" id="ap2">+2<small>+6%</small></button></div>
+<div class="row"><button class="add r" id="ar">+ РК<small>+2,5%</small></button><button class="min" id="mr" aria-label="Убрать РК">−</button><button class="add add2 r" id="ar2">+3<small>+7,5%</small></button></div>
+<div class="card cnt"><div><input id="cp" type="number" inputmode="numeric" min="0" max="999" value="0"><span>паллет</span></div><div><input id="cr" type="number" inputmode="numeric" min="0" max="999" value="0"><span>РК</span></div><div><b id="ct">0</b><span>всего</span></div></div>
+<button class="reset" id="fin">Завершить машину</button>
+<button class="reset" id="rs">Сбросить счёт этой машины</button>
+<button class="reset" id="del">Убрать машину</button>
+</div>
+<div class="card" id="hist" hidden></div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
+<script>
+var P=30,R=25,MAX=10,S={t:[],a:null},pg=0;
+var D={46:["Горское","Зеленодольск"],45:["Нижний Новгород","Горское"],44:["Самара","Парголово"],43:["Парголово"],42:["Московские блоки"],41:["Московские блоки"],40:["Ярославль","Никольское"],35:["Мурманск"],34:["Петрозаводск"],33:["Петрозаводск"],29:["Калининград Печатная"],28:["Калининград Камская"],27:["Калининград Энергетиков","КГТ"]};
+try{var x=JSON.parse(localStorage.getItem("util2")||"null");if(x&&x.t&&x.t.length!==undefined)S=x}catch(e){}
+if(!S.h)S.h=[];
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem("util2",JSON.stringify(S))}catch(e){}}
+function cur(){for(var i=0;i<S.t.length;i++)if(S.t[i].id===S.a)return S.t[i];return null}
+function tt(c){return c.p*P+c.r*R}
+function fmt(t){return (t/10).toFixed(1).replace(".",",").replace(",0","")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lab(a,b){var q=[];if(a)q.push(a+" паллет");if(b)q.push(b+" РК");return "+"+q.join(" и +")}
+function tot(o){return o==0?"ровно 100%":"итого "+fmt(1000+o)+"%"}
+function rec(rem){
+  var el=$("rec");
+  if(rem<=0){el.style.display="none";return}
+  var c=[],a,b,t;
+  for(a=0;a<=Math.ceil(rem/P);a++)for(b=0;b<=Math.ceil(rem/R);b++){t=a*P+b*R;if(a+b>0&&t>=rem&&t-rem<=25)c.push({a:a,b:b,o:t-rem,n:a+b})}
+  c.sort(function(x,y){return x.o-y.o||x.n-y.n});
+  var best=c[0],pn=Math.ceil(rem/P),po=pn*P-rem,rn=Math.ceil(rem/R),ro=rn*R-rem;
+  var h='<h2>Что догрузить до 100%</h2><div class="best">'+lab(best.a,best.b)+'</div><div class="hint">'+tot(best.o)+(best.o==0?"":" — точнее не получится")+'</div>';
+  if(!(best.b==0&&best.a==pn))h+='<div class="alt">Только паллеты: '+lab(pn,0)+' <span class="hint">('+tot(po)+')</span></div>';
+  if(!(best.a==0&&best.b==rn))h+='<div class="alt">Только РК: '+lab(0,rn)+' <span class="hint">('+tot(ro)+')</span></div>';
+  el.innerHTML=h;el.style.display="block";
+}
+function draw(){
+  var h="";
+  S.t.forEach(function(c){h+='<button class="tab'+(c.id===S.a?" on":"")+(tt(c)>1000?" over":tt(c)==1000?" full":"")+'" data-id="'+c.id+'"><b>'+c.g+'</b><span>'+esc(c.d)+' · '+fmt(tt(c))+'%</span></button>'});
+  if(S.t.length<MAX)h+='<button class="tab plus" data-new="1">+ Машина</button>';
+  $("tabs").innerHTML=h;
+  var c=cur();
+  $("empty").hidden=!!c;$("main").hidden=!c;
+  save();
+  drawHist();
+  if(!c)return;
+  $("gt").textContent="Ворота "+c.g+" · "+c.d;
+  var t=tt(c),rem=1000-t,big=$("pct"),bar=$("bar");
+  big.textContent=fmt(t)+"%";
+  var cls=t>1000?"over":t==1000?"full":"";
+  big.className="big "+cls;bar.className="bar "+cls;
+  bar.style.width=Math.min(100,t/10)+"%";
+  var need=$("need"),sub=$("sub");
+  if(rem>0){need.textContent="Не хватает: "+fmt(rem)+"%";sub.textContent="≈ "+Math.ceil(rem/P)+" паллет или "+Math.ceil(rem/R)+" РК"}
+  else if(rem==0){need.textContent="Машина полная — 100% ✅";sub.textContent=""}
+  else{need.textContent="Перегруз: +"+fmt(-rem)+"%";sub.textContent="Больше 100% — проверь счёт"}
+  $("cp").value=c.p;$("cr").value=c.r;$("ct").textContent=c.p+c.r;
+  rec(rem);
+}
+function histText(){return "Итоги смены:\n"+S.h.slice().reverse().map(function(r){return r.g+" "+r.d+" — "+fmt(r.t)+"% ("+r.p+" пал., "+r.r+" РК) "+r.time}).join("\n")}
+function cp(b){var txt=histText();function bad(){var ta=$("hta");ta.value=txt;ta.hidden=false;ta.select();b.textContent="Выделите текст и скопируйте"}function ok(){b.textContent="Скопировано ✓";setTimeout(function(){b.textContent="Скопировать итоги"},2000)}try{navigator.clipboard.writeText(txt).then(ok,bad)}catch(e){bad()}}
+function drawHist(){
+  var el=$("hist");
+  if(!S.h.length){el.hidden=true;return}
+  var h='<div class="need" style="margin:0 0 6px">Итоги за смену · '+S.h.length+'</div>';
+  S.h.forEach(function(r){h+='<div class="hrow"><b>'+r.g+'</b> '+esc(r.d)+'<span>'+fmt(r.t)+'% · '+r.p+' пал., '+r.r+' РК · '+esc(r.time)+'</span></div>'});
+  el.innerHTML=h+'<button class="copy" id="hc">Скопировать итоги</button><textarea id="hta" readonly hidden></textarea><button class="reset" id="hx">Очистить итоги</button>';
+  el.hidden=false;
+  $("hc").onclick=function(){cp(this)};
+  twoTap($("hx"),function(){S.h=[];draw()});
+}
+function ch(k,d){var c=cur();if(!c||c[k]+d<0)return;c[k]+=d;if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}draw()}
+$("ap").onclick=function(){ch("p",1)};$("mp").onclick=function(){ch("p",-1)};$("ap2").onclick=function(){ch("p",2)};
+$("ar").onclick=function(){ch("r",1)};$("mr").onclick=function(){ch("r",-1)};$("ar2").onclick=function(){ch("r",3)};
+["cp","cr"].forEach(function(id){var k=id=="cp"?"p":"r",el=$(id);el.onfocus=function(){el.select()};el.onchange=function(){var c=cur(),v=parseInt(el.value,10);if(!c)return;c[k]=isNaN(v)||v<0?0:Math.min(v,999);draw()}});
+function twoTap(btn,fn){var txt=btn.textContent,t=null;btn.onclick=function(){if(t){clearTimeout(t);t=null;btn.textContent=txt;btn.style.color="";fn();return}btn.textContent="Нажмите ещё раз для подтверждения";btn.style.color="var(--red)";t=setTimeout(function(){t=null;btn.textContent=txt;btn.style.color=""},3000)}}
+twoTap($("rs"),function(){var c=cur();if(c){c.p=0;c.r=0;draw()}});
+twoTap($("del"),function(){S.t=S.t.filter(function(c){return c.id!==S.a});S.a=S.t.length?S.t[0].id:null;draw()});
+twoTap($("fin"),function(){var c=cur();if(!c)return;S.h.unshift({g:c.g,d:c.d,t:tt(c),p:c.p,r:c.r,time:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});S.h=S.h.slice(0,100);S.t=S.t.filter(function(x){return x.id!==c.id});S.a=S.t.length?S.t[0].id:null;draw()});
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.new){openGate();return}S.a=Number(b.dataset.id);draw()};
+$("e1").onclick=openGate;
+function openSheet(h){$("panel").innerHTML=h;$("sheet").hidden=false}
+function closeSheet(){$("sheet").hidden=true}
+function openGate(){
+  if(S.t.length>=MAX)return;
+  var h='<div class="ph"><h2>Выберите ворота</h2><button class="bk" data-act="close">✕</button></div><div class="g">';
+  for(var g=46;g>=27;g--)h+='<button class="opt'+(g==46?" top":"")+'" data-g="'+g+'">'+g+'</button>';
+  openSheet(h+'</div>');
+}
+function openDir(g){
+  pg=g;var o="";
+  (D[g]||[]).forEach(function(n,i){o+='<button class="opt wide" data-i="'+i+'">'+esc(n)+'</button>'});
+  openSheet('<div class="ph"><button class="bk" data-act="back">←</button><h2>Выберите направление</h2><button class="bk" data-act="close">✕</button></div><div class="sub2">Ворота '+g+'</div><div class="lst">'+o+'<button class="opt wide" data-act="own">Выбрать своё</button></div><div id="ownbox" hidden><input id="ownin" maxlength="24" placeholder="Впишите направление"><button class="opt wide top" data-act="ok">Готово</button></div>');
+}
+function addTruck(g,d){var id=Date.now();S.t.push({id:id,g:g,d:d,p:0,r:0});S.a=id;closeSheet();draw()}
+$("panel").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var a=b.dataset.act;
+  if(b.dataset.g)openDir(Number(b.dataset.g));
+  else if(b.dataset.i!==undefined)addTruck(pg,D[pg][Number(b.dataset.i)]);
+  else if(a=="close")closeSheet();
+  else if(a=="back")openGate();
+  else if(a=="own"){b.hidden=true;$("ownbox").hidden=false;$("ownin").focus()}
+  else if(a=="ok"){var v=$("ownin").value.trim().slice(0,24);if(v)addTruck(pg,v)}
+};
+$("sheet").onclick=function(e){if(e.target===$("sheet"))closeSheet()};
+draw();
+</script></body></html>
